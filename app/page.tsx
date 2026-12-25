@@ -304,6 +304,28 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* SESSIONS — portrait/couples/family, details on pricing page */}
+      <section className="packages section" id="sessions">
+        <div className="section-heading packages-heading">
+          <div>
+            <p className="eyebrow">Sessions</p>
+            <h2>Portraits, couples &amp; family photos</h2>
+          </div>
+          <p>
+            Portrait sessions from $195, couples sessions from $250, and
+            family sessions from $350 in Columbia, Missouri. Online gallery
+            with print rights, delivered within 7 days.
+          </p>
+        </div>
+        <div className="package-footer">
+          <p>See every session package and what is included.</p>
+          <a className="button button-dark" href="/pricing#sessions">
+            View session pricing →
+          </a>
+        </div>
+      </section>
+
       {/* AVAILABILITY CHECKER — low-friction lead capture */}
       <section className="availability-section section" id="availability">
         <div className="availability-inner">

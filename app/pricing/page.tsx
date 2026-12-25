@@ -4,9 +4,9 @@ import SiteFooter from "../components/SiteFooter";
 import FAQ from "../components/FAQ";
 
 export const metadata: Metadata = {
-  title: "Wedding Photography Pricing in Columbia, MO | Primus Photography",
+  title: "Wedding, Portrait, Couples & Family Photography Pricing in Columbia, MO | Primus Photography",
   description:
-    "Wedding photography collections from $1,800 in Columbia, Missouri, plus engagement sessions. Request the full pricing guide and check your 2026–2027 date.",
+    "Wedding photography collections from $1,800 in Columbia, Missouri, plus portrait sessions from $195, couples sessions from $250, and family sessions from $350. Check your date.",
   alternates: {
     canonical: "https://primusphotography.com/pricing",
   },
@@ -32,6 +32,11 @@ const pricingFaqs = [
     question: "When do we receive our photos?",
     answer:
       "Your carefully edited, high-resolution images are delivered in a private online gallery you can share with family and friends — within one week of your wedding day.",
+  },
+  {
+    question: "How do portrait, couples, and family sessions work?",
+    answer:
+      "Choose your session above and send an inquiry with your preferred date. A 50% retainer books your session, with the rest due the day before. Every session includes an online gallery with print rights, Columbia travel, and delivery within 7 days.",
   },
   {
     question: "Can we add an engagement session?",
@@ -93,6 +98,46 @@ const collections = [
   },
 ] as const;
 
+const sessionGroups = [
+  {
+    title: "Portraits",
+    sessions: [
+      { name: "Portrait Mini", price: "$195", amount: "195", coverage: "30 minutes", features: ["1 outfit", "1 location", "15 edited images"] },
+      { name: "Portrait Full", price: "$325", amount: "325", coverage: "60 minutes", features: ["2 outfits", "35 edited images"] },
+    ],
+  },
+  {
+    title: "Couples",
+    sessions: [
+      { name: "Couples Classic", price: "$250", amount: "250", coverage: "45 minutes", features: ["1 location", "25 edited images"] },
+      { name: "Couples Signature", price: "$395", amount: "395", coverage: "90 minutes", features: ["2 locations or outfits", "50 edited images"] },
+    ],
+  },
+  {
+    title: "Family",
+    sessions: [
+      { name: "Family", price: "$350", amount: "350", coverage: "45–60 minutes", features: ["Immediate family", "35 edited images"] },
+      { name: "Extended Family", price: "$450", amount: "450", coverage: "90 minutes", features: ["Multiple generations & group combinations", "60 edited images"] },
+    ],
+  },
+] as const;
+
+const sessionsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Portrait, couples, and family photography sessions in Columbia, Missouri",
+  itemListElement: sessionGroups.flatMap((group) =>
+    group.sessions.map((session) => ({
+      "@type": "Offer",
+      name: `${session.name} photography session`,
+      price: session.amount,
+      priceCurrency: "USD",
+      url: "https://primusphotography.com/pricing#sessions",
+      availability: "https://schema.org/InStock",
+    })),
+  ),
+};
+
 export default function PricingPage() {
   return (
     <>
@@ -105,9 +150,9 @@ export default function PricingPage() {
             <span>Columbia, Missouri</span>
           </h1>
           <p className="lead">
-            Wedding collections from $1,800, plus engagement sessions.
-            Honest pricing, timeless photographs — now booking 2026 and
-            2027 weddings.
+            Wedding collections from $1,800, plus portrait, couples, and
+            family sessions. Honest pricing, timeless photographs — now
+            booking 2026 and 2027 weddings.
           </p>
         </section>
 
@@ -157,10 +202,47 @@ export default function PricingPage() {
           </div>
         </section>
 
+        <section className="packages section" id="sessions" aria-label="Portrait, couples, and family session pricing">
+          <div className="section-heading packages-heading">
+            <div>
+              <p className="eyebrow">Sessions · 02</p>
+              <h2>Portraits, couples &amp; family sessions.</h2>
+            </div>
+            <p>
+              Every session includes an online gallery with print rights,
+              Columbia travel, and your edited gallery within 7 days. A 50%
+              retainer books your date, with the rest due the day before
+              your session.
+            </p>
+          </div>
+          {sessionGroups.map((group) => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <div className="package-grid">
+                {group.sessions.map((session) => (
+                  <article className="package" key={session.name}>
+                    <p className="package-name">{session.name}</p>
+                    <p className="price">{session.price}</p>
+                    <p className="coverage">{session.coverage}</p>
+                    <ul>
+                      {session.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                      <li>Online gallery &amp; print rights</li>
+                      <li>Gallery within 7 days</li>
+                    </ul>
+                    <a href="/contact">Book {session.name}</a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
         <section className="section" aria-label="What to expect">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">What to expect · 02</p>
+              <p className="eyebrow">What to expect · 03</p>
               <h2>From first hello to final gallery.</h2>
             </div>
             <p>
@@ -205,7 +287,7 @@ export default function PricingPage() {
         <section className="faq-section section" aria-label="Pricing questions">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Good to know · 03</p>
+              <p className="eyebrow">Good to know · 04</p>
               <h2>Pricing questions, answered.</h2>
             </div>
             <p>
@@ -226,6 +308,10 @@ export default function PricingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(sessionsJsonLd) }}
       />
     </>
   );
